@@ -1,9 +1,17 @@
-"""One shared selection for all views.
+"""Shared state that links all views: a selection of places and a time period.
 
-Pattern: a dcc.Store holds a list of selected ids. Views put the id of each point in
+Places: a dcc.Store holds a list of selected ids. Views put the id of each point in
 `customdata=ids(...)`. Clicking a point toggles it; brushing (box / lasso) replaces the
-selection; a button clears it. Every view then reads the store and highlights the selection.
+selection; a button clears it.
+
+Period: a second dcc.Store holds [first_year, last_year], or None for the whole period.
+Dragging horizontally across a timeline sets it; double-clicking the timeline or the clear
+button resets it.
+
+Every view reads both stores and highlights the selection / period.
 """
+
+import math
 
 import pandas as pd
 from dash import Dash, Input, Output, State, ctx, dcc
@@ -49,3 +57,32 @@ def register_selection(app: Dash, store_id: str = "selection", click: list[str] 
                 return selected
             return sorted({_point_id(p) for p in event["points"] if _point_id(p) is not None})
         return selected
+
+
+def period_store(store_id: str = "period") -> dcc.Store:
+    return dcc.Store(id=store_id, data=None)
+
+
+def register_period(app: Dash, store_id: str = "period", brush: list[str] = (), clear: str | None = None) -> None:
+    """Wire timeline graphs (x = year) to the period store.
+
+    Give those graphs `dragmode="select", selectdirection="h"` so a drag selects a time span.
+    """
+    inputs = [Input(g, "selectedData") for g in brush] + ([Input(clear, "n_clicks")] if clear else [])
+
+    @app.callback(Output(store_id, "data"), *inputs, prevent_initial_call=True)
+    def _update(*_):
+        event = ctx.triggered[0]["value"] if ctx.triggered else None
+        if ctx.triggered_id == clear or not event or "range" not in event:
+            return None                             # cleared, or brush removed by double-click
+        x0, x1 = sorted(event["range"]["x"])
+        # Keep the years whose point lies inside the drag. Yearly points sit at x = year; monthly
+        # points at x = year + (month - 1) / 12, so a drag ending in late 1945 means 1945.
+        first, last = math.ceil(x0), math.floor(x1)
+        if first > last:                            # a drag narrower than one year
+            first = last = int(round((x0 + x1) / 2))
+        return [first, last]
+
+
+def period_label(period) -> str:
+    return "the whole period" if not period else f"{period[0]}-{period[1]}"

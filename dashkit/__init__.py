@@ -5,8 +5,9 @@ Research-question independent. A dashboard notebook imports what it needs:
     from dashkit import theme, layout, linking
 
 theme    colours (colour-blind safe), fonts, `style()` for every Plotly figure
-layout   `create_app()`, `page()`, `control()`, `chart_card()` (accessible <figure> + caption)
-linking  `selection_store()` + `register_selection()`: one shared selection driven by clicks and brushing
+layout   `create_app()`, `page()`, `control()`, `chart_card()` (accessible <figure> + caption), `status()`
+linking  shared state: places (`selection_store`, `register_selection`, `ids`) and a time period
+         (`period_store`, `register_period`) set by dragging across a timeline
 run      `run()` starts the app from Jupyter (external browser tab by default)
 """
 

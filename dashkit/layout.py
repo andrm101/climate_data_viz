@@ -21,18 +21,28 @@ def control(label: str, component, wide: bool = False) -> html.Div:
                     className="control wide" if wide else "control")
 
 
-def chart_card(title: str, question: str, graph_id: str, caption: str = "") -> html.Figure:
-    """One view: title, the question it answers, the chart, and a caption (id = f'{graph_id}-caption')."""
+def chart_card(title: str, question: str, graph_id: str, caption: str = "", owner: str = "",
+               wide: bool = False) -> html.Figure:
+    """One view: title, the question it answers, the chart, and a caption (id = f'{graph_id}-caption').
+
+    owner: e.g. "R2 · Member 2", shown as a small tag. wide=True spans the full page width.
+    """
     return html.Figure([
+        html.Div(owner, className="owner") if owner else None,
         html.H2(title),
         html.P(question, className="question"),
         dcc.Graph(id=graph_id, config={"displaylogo": False}),
         html.Figcaption(caption, id=f"{graph_id}-caption", **{"aria-live": "polite"}),
-    ], className="card")
+    ], className="card wide" if wide else "card")
+
+
+def status(status_id: str = "status") -> html.P:
+    """One line that states the current filters in words; screen readers announce changes."""
+    return html.P(id=status_id, className="status", role="status", **{"aria-live": "polite"})
 
 
 def page(title: str, intro: str, controls: list, cards: list, footer: str = "", extra: list = ()) -> html.Main:
-    """The whole page. `extra` holds invisible components such as dcc.Store."""
+    """The whole page. `extra` holds components placed above the cards: dcc.Store, status()."""
     return html.Main([
         html.Header([html.H1(title), html.P(intro)]),
         html.Section(controls, className="controls", **{"aria-label": "Filters"}),

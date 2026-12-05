@@ -22,6 +22,11 @@ h2 { font-size: 1.05rem; margin: 0; }
 
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .card { margin: 0; background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 12px 14px; }
+.card.wide { grid-column: 1 / -1; }
+.owner { display: inline-block; font-size: 0.75rem; font-weight: 600; color: #222; background: #eeeeee;
+         border-radius: 4px; padding: 1px 6px; margin-bottom: 4px; }
+.status { margin: 12px 0; padding: 8px 14px; background: #fff; border-left: 4px solid #0072B2;
+          border-radius: 4px; font-size: 0.95rem; }
 figcaption { font-size: 0.88rem; color: #333; margin-top: 6px; line-height: 1.4; }
 footer { margin-top: 14px; font-size: 0.82rem; color: #555; }
 

@@ -1,0 +1,212 @@
+grid_id,name,n_cities,country,lat,lon
+858,Iráklion,1,Greece,34.56,25.3
+859,Lemesos,1,Cyprus,34.56,33.08
+890,"Algeciras, Cadiz, Jerez",3,Spain,36.17,-5.97
+891,"Marbella, Málaga",2,Spain,36.17,-3.98
+892,Almería,1,Spain,36.17,-1.99
+934,"Dos Hermanas, Huelva, Sevilla",3,Spain,37.78,-6.1
+935,"Córdoba, Granada, Jaén",3,Spain,37.78,-4.07
+936,Murcia,1,Spain,37.78,-2.03
+937,Cartagena,1,Spain,37.78,-0.0
+938,"Catania, Palermo",2,Italy,37.78,14.24
+939,"Messina, Reggio Di Calabria, Syracuse",3,Italy,37.78,16.27
+940,Pátrai,1,Greece,37.78,22.37
+941,"Athens, Kallithéa, Peristérion",3,Greece,37.78,24.41
+980,"Amadora, Lisbon, Queluz +1",4,Portugal,39.38,-8.32
+981,Badajoz,1,Spain,39.38,-6.24
+982,Albacete,1,Spain,39.38,-2.08
+983,Valencia,1,Spain,39.38,-0.0
+984,Palma,1,Spain,39.38,2.08
+985,Cagliari,1,Italy,39.38,8.32
+986,Lárisa,1,Greece,39.38,22.89
+1022,"Braga, Coimbra, Porto",3,Portugal,40.99,-8.52
+1023,Salamanca,1,Spain,40.99,-6.39
+1024,"Alcalá De Henares, Alcobendas, Alcorcón +7",10,Spain,40.99,-4.26
+1025,"Lleida, Zaragoza",2,Spain,40.99,-0.0
+1026,"Badalona, Barcelona, Mataró +3",6,Spain,40.99,2.13
+1027,Sassari,1,Italy,40.99,8.52
+1028,Latina,1,Italy,40.99,12.78
+1029,"Foggia, Giugliano In Campania, Naples +1",4,Italy,40.99,14.91
+1030,"Bari, Taranto",2,Italy,40.99,17.04
+1031,"Durrës, Elbasan, Tirana",3,Albania,40.99,19.17
+1032,Thessaloníki,1,Greece,40.99,23.43
+1063,"A Coruña, Vigo",2,Spain,42.59,-8.73
+1064,"León, Oviedo",2,Spain,42.59,-6.55
+1065,Burgos,1,Spain,42.59,-4.36
+1066,"Bilbao, Logroño, Pamplona +1",4,Spain,42.59,-2.18
+1067,Perpignan,1,France,42.59,2.18
+1068,"Marseille, Toulon",2,France,42.59,6.55
+1069,"Perugia, Rome, Terni",3,Italy,42.59,13.09
+1070,Pescara,1,Italy,42.59,15.27
+1071,Mostar,1,Bosnia And Herzegovina,42.59,17.45
+1072,Podgorica,1,Montenegro,42.59,19.64
+1073,"Kumanovo, Nis, Pristina +2",5,Serbia,42.59,21.82
+1074,"Plovdiv, Sofia",2,Bulgaria,42.59,24.0
+1075,Stara Zagora,1,Bulgaria,42.59,26.18
+1076,"Burgas, Varna",2,Bulgaria,42.59,28.36
+1077,"Nalchik, Vladikavkaz",2,Russia,42.59,43.64
+1100,Gijón,1,Spain,44.2,-6.71
+1101,Santander,1,Spain,44.2,-4.47
+1102,Bordeaux,1,France,44.2,-0.0
+1103,Toulouse,1,France,44.2,2.24
+1104,"Aix En Provence, Montpellier, Nîmes",3,France,44.2,4.47
+1105,Nice,1,France,44.2,6.71
+1106,Genoa,1,Italy,44.2,8.94
+1107,"Bologna, Ferrara, Florence +6",9,Italy,44.2,11.18
+1108,"Ancona, Rimini",2,Italy,44.2,13.42
+1109,Split,1,Croatia,44.2,15.65
+1110,"Banja Luka, Sarajevo, Tuzla +1",4,Bosnia And Herzegovina,44.2,17.89
+1111,"Belgrade, Kragujevac",2,Serbia,44.2,20.12
+1112,Drobeta Turnu Severin,1,Romania,44.2,22.36
+1113,"Craiova, Pitesti, Pleven",3,Romania,44.2,24.6
+1114,"Bucharest, Ruse",2,Bulgaria,44.2,26.83
+1115,Constanta,1,Romania,44.2,29.07
+1116,Novorossiysk,1,Russia,44.2,38.01
+1117,"Maykop, Sochi",2,Russia,44.2,40.25
+1118,"Cherkessk, Kislovodsk, Nevinnomyssk +2",5,Russia,44.2,42.48
+1119,Nazran,1,Russia,44.2,44.72
+1135,Limoges,1,France,45.81,1.15
+1136,"Clermont Ferrand, Saint Étienne",2,France,45.81,3.46
+1137,"Geneva, Grenoble, Lausanne +2",5,France,45.81,5.77
+1138,"Milan, Novara, Turin",3,Italy,45.81,8.08
+1139,"Bergamo, Brescia, Monza +2",5,Italy,45.81,10.38
+1140,"Padova, Trieste, Venice +1",4,Italy,45.81,12.69
+1141,"Ljubljana, Rijeka, Zagreb",3,Croatia,45.81,15.0
+1142,Pécs,1,Hungary,45.81,17.31
+1143,"Novi Sad, Szeged",2,Hungary,45.81,19.62
+1144,"Arad, Timisoara",2,Romania,45.81,21.92
+1145,"Ramnicu Valcea, Sibiu, Targu Mures",3,Romania,45.81,24.23
+1146,"Bacau, Brasov, Buzau +2",5,Romania,45.81,26.54
+1147,"Braila, Galati",2,Romania,45.81,28.85
+1148,Odesa,1,Ukraine,45.81,31.15
+1149,Yevpatoriya,1,Ukraine,45.81,33.46
+1150,Kerch,1,Ukraine,45.81,35.77
+1151,Krasnodar,1,Russia,45.81,38.08
+1152,Armavir,1,Russia,45.81,40.38
+1153,Elista,1,Russia,45.81,45.0
+1164,"Angers, Nantes, Rennes",3,France,47.42,-1.18
+1165,"Le Mans, Orléans, Tours",3,France,47.42,1.18
+1166,"Besançon, Dijon",2,France,47.42,5.92
+1167,"Basel, Bern, Freiburg +2",5,Switzerland,47.42,8.29
+1168,"Augsburg, Innsbruck, Munich",3,Germany,47.42,10.66
+1169,Salzburg,1,Austria,47.42,13.03
+1170,Graz,1,Austria,47.42,15.39
+1171,"Bratislava, Gyor, Székesfehérvár",3,Hungary,47.42,17.76
+1172,"Budapest, Kecskemét, Miskolc",3,Hungary,47.42,20.13
+1173,"Baia Mare, Cluj Napoca, Debrecen +3",6,Romania,47.42,22.5
+1174,"Balti, Botosani, Iasi +2",5,Romania,47.42,27.24
+1175,"Chisinau, Tighina",2,Moldova,47.42,29.61
+1176,Kherson,1,Ukraine,47.42,31.97
+1177,"Kryvyy Rih, Zaporizhzhya",2,Ukraine,47.42,34.34
+1178,"Bataysk, Makiyivka, Novocherkassk +3",6,Russia,47.42,39.08
+1179,Volgodonsk,1,Russia,47.42,41.45
+1191,Brest,1,France,49.03,-4.9
+1192,"Caen, Le Havre, Rouen",3,France,49.03,-0.0
+1193,"Amiens, Boulogne Billancourt, Paris",3,France,49.03,2.45
+1194,Reims,1,France,49.03,4.9
+1195,"Karlsruhe, Ludwigshafen, Mannheim +5",8,Germany,49.03,7.35
+1196,"Erlangen, Fürth, Heidelberg +6",9,Germany,49.03,9.8
+1197,"Ingolstadt, Nuremberg, Ratisbon",3,Germany,49.03,12.24
+1198,Linz,1,Austria,49.03,14.69
+1199,"Brno, Olomouc, Vienna",3,Czech Republic,49.03,17.14
+1200,"Kosice, Uzhhorod",2,Slovakia,49.03,22.04
+1201,Chernivtsi,1,Ukraine,49.03,26.94
+1202,"Bila Tserkva, Vinnitsa, Vinnytsya",3,Ukraine,49.03,29.39
+1203,"Cherkasy, Kirovohrad",2,Ukraine,49.03,31.84
+1204,"Kremenchuk, Poltava",2,Ukraine,49.03,34.29
+1205,Pavlohrad,1,Ukraine,49.03,36.73
+1206,Horlivka,1,Ukraine,49.03,39.18
+1207,"Volgograd, Volzhskiy",2,Russia,49.03,44.08
+1214,"Exeter, Plymouth",2,United Kingdom,50.63,-3.8
+1215,"Bournemouth, Brighton, Crawley +4",7,United Kingdom,50.63,-1.27
+1216,"Eastbourne, Gillingham",2,United Kingdom,50.63,1.27
+1217,"Antwerp, Brugge, Brussels +4",7,Belgium,50.63,3.8
+1218,"Aachen, Bergisch Gladbach, Bonn +17",20,Germany,50.63,6.34
+1219,"Darmstadt, Frankfurt, Kassel +4",7,Germany,50.63,8.87
+1220,"Erfurt, Gera, Halle +1",4,Germany,50.63,11.41
+1221,"Chemnitz, Dresden, Plzen +1",4,Czech Republic,50.63,13.94
+1222,"Legnica, Walbrzych, Wroclaw",3,Poland,50.63,16.48
+1223,"Bielsko Biala, Bytom, Chorzow +12",15,Poland,50.63,19.01
+1224,"Kielce, Lublin, Radom +2",5,Poland,50.63,21.55
+1225,Lvov,1,Ukraine,50.63,24.08
+1226,Rivne,1,Ukraine,50.63,26.62
+1227,Zhytomyr,1,Ukraine,50.63,29.15
+1228,Kiev,1,Ukraine,50.63,31.69
+1229,Sumy,1,Ukraine,50.63,34.23
+1230,"Belgorod, Staryy Oskol",2,Russia,50.63,36.76
+1231,Kamyshin,1,Russia,50.63,44.37
+1241,Cork,1,Ireland,52.24,-7.88
+1242,Swansea,1,United Kingdom,52.24,-5.26
+1243,"Birmingham, Bristol, Cardiff +12",15,United Kingdom,52.24,-2.63
+1244,"Basildon, Cambridge, Chelmsford +12",15,United Kingdom,52.24,-0.0
+1245,"Almere, Amersfoort, Amsterdam +17",20,Netherlands,52.24,5.26
+1246,"Bielefeld, Bochum, Bottrop +13",16,Germany,52.24,7.88
+1247,"Brunswick, Göttingen, Hanover +4",7,Germany,52.24,10.51
+1248,"Berlin, Cottbus, Potsdam",3,Germany,52.24,13.14
+1249,"Gorzow Wielkopolski, Poznan, Zielona Gora",3,Poland,52.24,15.77
+1250,"Kalisz, Plock, Torun +1",4,Poland,52.24,18.39
+1251,Warsaw,1,Poland,52.24,21.02
+1252,Brest,1,Belarus,52.24,23.65
+1253,"Pinsk, Salihorsk",2,Belarus,52.24,26.28
+1254,Mazyr,1,Belarus,52.24,28.91
+1255,"Chernihiv, Gomel",2,Belarus,52.24,31.53
+1256,"Kursk, Orël",2,Russia,52.24,36.79
+1257,"Lipetsk, Voronezh, Yelets",3,Russia,52.24,39.42
+1258,Tambov,1,Russia,52.24,42.04
+1268,Dublin,1,Ireland,53.84,-6.82
+1269,"Blackpool, Liverpool, Saint Helens",3,United Kingdom,53.84,-4.09
+1270,"Blackburn, Bolton, Bradford +13",16,United Kingdom,53.84,-1.36
+1271,Groningen,1,Netherlands,53.84,6.82
+1272,"Bremen, Bremerhaven, Hamburg +2",5,Germany,53.84,9.55
+1273,Rostock,1,Germany,53.84,12.27
+1274,"Koszalin, Szczecin",2,Poland,53.84,15.0
+1275,"Bydgoszcz, Gdansk, Gdynia",3,Poland,53.84,17.73
+1276,"Elblag, Olsztyn",2,Poland,53.84,20.45
+1277,"Bialystok, Hrodna",2,Belarus,53.84,23.18
+1278,Minsk,1,Belarus,53.84,28.64
+1279,Orsha,1,Belarus,53.84,31.36
+1280,Bryansk,1,Russia,53.84,34.09
+1281,"Kaluga, Tula",2,Russia,53.84,36.82
+1282,"Novomoskovsk, Ryazan",2,Russia,53.84,39.55
+1283,"Penza, Saransk",2,Russia,53.84,45.0
+1295,Belfast,1,United Kingdom,55.45,-5.67
+1296,"Edinburgh, Glasgow, Newcastle Upon Tyne +1",4,United Kingdom,55.45,-2.83
+1297,"Copenhagen, Odense",2,Denmark,55.45,11.34
+1298,Malmö,1,Sweden,55.45,14.17
+1299,"Kaliningrad, Klaipeda",2,Lithuania,55.45,19.84
+1300,"Kaunas, Siauliai",2,Lithuania,55.45,22.68
+1301,"Daugavpils, Panevezys, Vilnius",3,Lithuania,55.45,25.51
+1302,Smolensk,1,Russia,55.45,31.18
+1303,"Balashikha, Khimki, Lyubertsy +8",11,Russia,55.45,36.85
+1304,"Elektrostal, Kolomna, Noginsk +2",5,Russia,55.45,39.69
+1305,"Arzamas, Murom",2,Russia,55.45,42.52
+1320,Dundee,1,United Kingdom,57.05,-4.43
+1321,Aberdeen,1,United Kingdom,57.05,-1.48
+1322,"Aalborg, Århus",2,Denmark,57.05,10.33
+1323,Riga,1,Latvia,57.05,25.08
+1324,Pskov,1,Russia,57.05,28.03
+1325,Velikie Luki,1,Russia,57.05,30.98
+1326,"Sergiyev Posad, Tver",2,Russia,57.05,36.89
+1327,"Ivanovo, Kostroma, Yaroslavl",3,Russia,57.05,39.84
+1328,"Dzerzhinsk, Kovrov, Nizhniy Novgorod",3,Russia,57.05,42.79
+1334,Stavanger,1,Norway,58.66,6.15
+1335,Göteborg,1,Sweden,58.66,12.31
+1336,Stockholm,1,Sweden,58.66,18.46
+1337,Tallinn,1,Estonia,58.66,24.62
+1338,Tartu,1,Estonia,58.66,27.69
+1339,Velikiy Novgorod,1,Russia,58.66,30.77
+1340,Cherepovets,1,Russia,58.66,36.92
+1341,"Rybinsk, Vologda",2,Russia,58.66,40.0
+1346,Bergen,1,Norway,60.27,6.49
+1347,Oslo,1,Norway,60.27,9.73
+1348,"Uppsala, Västerås",2,Sweden,60.27,16.22
+1349,Turku,1,Finland,60.27,22.7
+1350,"Espoo, Helsinki",2,Finland,60.27,25.95
+1351,"Kolpino, Saint Petersburg",2,Russia,60.27,29.19
+1355,Tampere,1,Finland,61.88,22.08
+1356,Petrozavodsk,1,Russia,61.88,35.66
+1359,Trondheim,1,Norway,63.49,9.0
+1361,Reykjavík,1,Iceland,65.09,-21.06
+1362,Oulu,1,Finland,65.09,24.89
+1363,"Arkhangelsk, Severodvinsk",2,Russia,65.09,40.21
+1364,Murmansk,1,Russia,68.31,34.7

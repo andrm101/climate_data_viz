@@ -1,7 +1,18 @@
 # climate_data_viz
 
-Interactive visualization of European climate data (course project), built on Berkeley Earth
-land temperatures.
+Course project (Visualization): an interactive Dash dashboard on Berkeley Earth land temperatures.
+
+**Research question (Option A):** *How has warming since 1900 changed both typical and extreme
+temperatures across European cities, and do places that warm in similar ways also show similar
+changes in extremes?* **Users:** science journalists and climate communicators.
+**Deadline:** 22 December, 08:00.
+
+| Document | What it covers |
+|---|---|
+| [RESEARCH_QUESTIONS.md](RESEARCH_QUESTIONS.md) | The four options considered; the choice (A) and the requirements R1–R3 |
+| [WALKTHROUGH.md](WALKTHROUGH.md) | How and why everything was decided; design rationale; exam Q&A. **Start here.** |
+| [CLEANING.md](CLEANING.md) | Every cleaning step (raw → `Data/clean`) |
+| [GOLD.md](GOLD.md) | Every gold-table decision (`Data/clean` → `Data/gold`) |
 
 ## Setup
 Python 3.13.
@@ -14,49 +25,52 @@ pip install -r requirements.txt
 ```
 In VS Code, select `.venv` as the notebook kernel.
 
-## Pipeline: run the notebooks in this order
+## Run the dashboards (no raw data needed)
+The gold tables are committed. Open a dashboard notebook and **Run All**; the last cell prints the link.
 
-| # | Notebook | Reads | Writes | Committed? |
-|---|----------|-------|--------|-----------|
-| 1 | `Exploration.ipynb` | `Data/*.csv` (raw) | nothing - findings only | |
-| 2 | `Cleaning.ipynb` | `Data/*.csv` (raw) | `Data/clean/` (silver, all countries) | no, ~650 MB |
-| 3 | `Gold_Warming.ipynb` | `Data/clean/city_temps.csv` | `Data/gold/warming/` (gold for one research question) | yes, ~3 MB |
-| 4 | `Dashboard_Warming.ipynb` | `Data/gold/warming/` | the Dash app at http://127.0.0.1:8050 | |
+| Notebook | What | URL |
+|---|---|---|
+| `Dashboard_Team.ipynb` | The one linked team page: shared map + R1 + R2 + R3 cards | http://127.0.0.1:8050 |
+| `Dashboard_R1_Trends.ipynb` | R1 in depth (Member 1): 5 views, time brush recalculates every rate | http://127.0.0.1:8051 |
 
-- **Just want the dashboard?** The gold tables are committed, so open `Dashboard_Warming.ipynb` and
-  run all cells. No raw data is needed.
-- **Rebuilding from scratch?** Download *Climate Change: Earth Surface Temperature Data* from Kaggle
-  (https://www.kaggle.com/datasets/berkeleyearth/climate-change-earth-surface-temperature-data),
-  put the 5 CSVs in `Data/`, then run notebooks 2 → 3 → 4.
-- `CLEANING.md` documents every cleaning step; `Gold_Warming.ipynb` documents every step added
-  for the warming question.
+Restart the kernel to stop an app.
+
+## Pipeline (rebuild from scratch)
+
+| # | Notebook | Reads | Writes | Owner |
+|---|---|---|---|---|
+| 1 | `Exploration.ipynb` | `Data/*.csv` (raw) | findings only | team |
+| 2 | `Cleaning.ipynb` | `Data/*.csv` (raw) | `Data/clean/` (git-ignored, ~620 MB) | team |
+| 3 | `Gold_Shared.ipynb` | `Data/clean/city_temps.csv` | `Data/gold/cells.csv`, `monthly.csv` | team |
+| 4a | `Gold_R1_Trends.ipynb` | shared gold | `Data/gold/r1_seasonal.csv`, `r1_trends.csv` | Member 1 |
+| 4b | `Gold_R2_Extremes.ipynb` | shared gold | `Data/gold/r2_*.csv` (**skeleton**) | Member 2 |
+| 4c | `Gold_R3_Geography.ipynb` | shared gold + R1 (+ R2) | `Data/gold/r3_geography.csv` (**skeleton**) | Member 3 |
+| 5 | `Dashboard_Team.ipynb`, `Dashboard_R1_Trends.ipynb` | `Data/gold/` | Dash apps | |
+
+The raw data comes from Kaggle, *Climate Change: Earth Surface Temperature Data* (Berkeley Earth):
+https://www.kaggle.com/datasets/berkeleyearth/climate-change-earth-surface-temperature-data.
+Put its 5 CSVs in `Data/`.
 
 ## Layout
 
 ```
-Data/                      raw CSVs (git-ignored)
-Data/clean/                cleaned tables from Cleaning.ipynb (git-ignored)
-Data/gold/<rq>/            analysis-ready tables, one folder per research question
-dashkit/                   shared dashboard building blocks (research-question independent)
-  theme.py                 colour-blind-safe colours, fonts, style() for every figure
-  layout.py                create_app(), page(), control(), chart_card() with accessible captions
-  linking.py               one shared selection: click to toggle, box/lasso to brush, clear button
-  run.py                   run(app) from Jupyter - external browser tab by default
-  assets/style.css         page styling
+Data/                 raw CSVs (git-ignored)
+Data/clean/           cleaned tables (git-ignored)
+Data/gold/            analysis-ready tables (committed)
+dashkit/              shared dashboard building blocks, research-question independent
+  theme.py            colour-blind-safe colours + shape + dash per category; style() for figures
+  layout.py           create_app, page, control, chart_card (accessible <figure>), status line
+  linking.py          shared state: selected places (click / brush) and a time period (time brush)
+  run.py              run(app) from Jupyter (external browser tab by default)
+  assets/style.css    page styling
 ```
 
-## Adding a dashboard for another research question
-
-1. Copy `Gold_Warming.ipynb` → `Gold_<Topic>.ipynb`. Read from `Data/clean/` and write to
-   `Data/gold/<topic>/`.
-2. Copy `Dashboard_Warming.ipynb` → `Dashboard_<Topic>.ipynb`. Keep the structure
-   (data → one function per view → layout → callbacks → run), then replace the data cell and the
-   view functions.
-3. Use `dashkit` rather than copying styles, so all dashboards look and behave the same.
-   **Always pass point ids with `customdata=linking.ids(df["id"])`.** A raw pandas column
-   silently breaks click and brush selection, because Plotly compresses numeric arrays.
+## Working on your requirement
+1. Build your gold table in your `Gold_R*.ipynb`. For each step, write a **Decision** and a **Why**, add `assert` checks, and record the decisions in `GOLD.md`.
+2. In `Dashboard_Team.ipynb`, replace your placeholder view function. Keep its signature and graph id, and linking keeps working.
+3. Use `dashkit` rather than copying styles. **Always pass point ids as `customdata=linking.ids(df["grid_id"])`**: a raw pandas column silently breaks click and brush selection.
+4. Work in your own notebooks to avoid notebook merge conflicts. Coordinate before editing `Dashboard_Team.ipynb`, because everyone touches it.
 
 ## Team rules
 - Never edit files in `Data/clean/` or `Data/gold/` by hand or from Excel. Rerun the notebook.
-- A changed processing decision goes in the notebook's markdown too, so the report and the code
-  stay in step.
+- A changed decision goes in the notebook's markdown **and** in `GOLD.md`, so the report and the code agree.
