@@ -1,0 +1,23 @@
+# Virtual environment (each teammate creates their own, see README)
+.venv/
+venv/
+
+# Python / Jupyter caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+.idea/
+~$*
+
+# Data
+# Raw Berkeley Earth CSVs (~600 MB) and the cleaned tables (Data/clean, ~500 MB) are too big for
+# GitHub: download the raw files (README) and run Cleaning.ipynb to rebuild Data/clean.
+# Gold tables per research question (Data/gold/) are small and ARE committed, so dashboards run
+# straight after cloning.
+Data/*.csv
+Data/clean/
