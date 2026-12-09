@@ -42,9 +42,10 @@ def status(status_id: str = "status") -> html.P:
 
 
 def page(title: str, intro: str, controls: list, cards: list, footer: str = "", extra: list = ()) -> html.Main:
-    """The whole page. `extra` holds components placed above the cards: dcc.Store, status()."""
+    """The whole page. `extra` holds components placed above the cards: dcc.Store, status().
+    An empty `intro` leaves out the paragraph under the title."""
     return html.Main([
-        html.Header([html.H1(title), html.P(intro)]),
+        html.Header([html.H1(title), html.P(intro) if intro else None]),
         html.Section(controls, className="controls", **{"aria-label": "Filters"}),
         *extra,
         html.Div(cards, className="grid"),
