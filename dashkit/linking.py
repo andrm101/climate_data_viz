@@ -9,9 +9,13 @@ Dragging horizontally across a timeline sets it; double-clicking the timeline or
 button resets it.
 
 Every view reads both stores and highlights the selection / period.
+
+Across dashboards: links to another dashboard carry the filters in the address
+(`state_query`); the opened dashboard reads them once, on load (`register_url_state`).
 """
 
 import math
+from urllib.parse import parse_qs, urlencode
 
 import pandas as pd
 from dash import Dash, Input, Output, State, ctx, dcc
@@ -82,6 +86,56 @@ def register_period(app: Dash, store_id: str = "period", brush: list[str] = (), 
         if first > last:                            # a drag narrower than one year
             first = last = int(round((x0 + x1) / 2))
         return [first, last]
+
+
+def state_query(season, country, period, selected) -> str:
+    """The filters as a query string for a link to another dashboard,
+    e.g. '?season=summer&country=France&period=1980-2000&places=858,859'. Empty filters are left out."""
+    q = {"season": season}
+    if country:
+        q["country"] = country
+    if period:
+        q["period"] = f"{period[0]}-{period[1]}"
+    if selected:
+        q["places"] = ",".join(str(p) for p in selected)
+    return "?" + urlencode(q)
+
+
+def state_from_query(search, seasons, countries, places) -> tuple:
+    """(season, country, period, selected) from a query string made by `state_query`.
+    Unknown or malformed values fall back to the defaults: whole year, all of Europe, no period, no places."""
+    args = {k: v[0] for k, v in parse_qs((search or "").lstrip("?")).items()}
+    season = args.get("season") if args.get("season") in seasons else "annual"
+    country = args.get("country") if args.get("country") in set(countries) else None
+    try:
+        first, last = (int(y) for y in args["period"].split("-"))
+        period = [min(first, last), max(first, last)]
+    except (KeyError, ValueError):
+        period = None
+    known = set(places)
+    selected = [int(p) for p in args.get("places", "").split(",") if p.isdigit() and int(p) in known]
+    return season, country, period, selected
+
+
+def url_store(location_id: str = "url") -> dcc.Location:
+    """Gives callbacks the page address. Put it in the layout next to the stores."""
+    return dcc.Location(id=location_id)
+
+
+def register_url_state(app: Dash, seasons, countries, places, location_id: str = "url",
+                       season: str = "season", country: str = "country",
+                       selection: str = "selection", period: str = "period") -> None:
+    """On page load, copy the filters in the address into the season / country controls and the stores.
+
+    The stores are also written by the click and brush callbacks; Dash allows that with
+    allow_duplicate=True, and "initial_duplicate" lets this callback still run on page load.
+    """
+    @app.callback(Output(season, "value"), Output(country, "value"),
+                  Output(selection, "data", allow_duplicate=True), Output(period, "data", allow_duplicate=True),
+                  Input(location_id, "search"), prevent_initial_call="initial_duplicate")
+    def _apply(search):
+        season_value, country_value, period_value, selected = state_from_query(search, seasons, countries, places)
+        return season_value, country_value, selected, period_value
 
 
 def period_label(period) -> str:
