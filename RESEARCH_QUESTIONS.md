@@ -3,7 +3,7 @@
 As of 2026-12-05
 
 > **Decision (2026-12-05): Option A, "Do trends and extremes cluster alike?"**
-> Member 1 owns R1 (Trends). The shared data basis is built (`Gold_Shared.ipynb`), and so are the R1 gold table and dashboard. R2 and R3 are skeletons for their owners. See [WALKTHROUGH.md](WALKTHROUGH.md) for how the pieces fit together.
+> Member 1 owns R1 (Trends). The shared data basis is built (`Gold_Shared.ipynb`), and so are the R1, R2 and R3 gold tables and dashboards. See [WALKTHROUGH.md](WALKTHROUGH.md) for how the pieces fit together.
 
 ## Shared basis for every option
 

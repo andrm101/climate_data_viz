@@ -32,6 +32,7 @@ The gold tables are committed. Open a dashboard notebook and **Run All**; the la
 |---|---|---|
 | `Dashboard_Team.ipynb` | The one linked team page: shared map + R1 + R2 + R3 cards | http://127.0.0.1:8050 |
 | `Dashboard_R1_Trends.ipynb` | R1 in depth (Member 1): 5 views, time brush recalculates every rate | http://127.0.0.1:8051 |
+| `Dashboard_R3_Geography.ipynb` | R3 in depth (Member 3): 6 views on whether the trend and extreme clusters follow geography | http://127.0.0.1:8053 |
 
 Restart the kernel to stop an app.
 
@@ -44,8 +45,8 @@ Restart the kernel to stop an app.
 | 3 | `Gold_Shared.ipynb` | `Data/clean/city_temps.csv` | `Data/gold/cells.csv`, `monthly.csv` | team |
 | 4a | `Gold_R1_Trends.ipynb` | shared gold | `Data/gold/r1_seasonal.csv`, `r1_trends.csv` | Member 1 |
 | 4b | `Gold_R2_Extremes.ipynb` | shared gold | `Data/gold/r2_*.csv` (**skeleton**) | Member 2 |
-| 4c | `Gold_R3_Geography.ipynb` | shared gold + R1 (+ R2) | `Data/gold/r3_geography.csv` (**skeleton**) | Member 3 |
-| 5 | `Dashboard_Team.ipynb`, `Dashboard_R1_Trends.ipynb` | `Data/gold/` | Dash apps | |
+| 4c | `Gold_R3_Geography.ipynb` | shared gold + R1 (+ R2) | `Data/gold/r3_geography.csv`, `r3_normals.csv` (rerun whenever R1 or R2 change) | Member 3 |
+| 5 | `Dashboard_Team.ipynb`, `Dashboard_R1_Trends.ipynb`, `Dashboard_R3_Geography.ipynb` | `Data/gold/` | Dash apps | |
 
 The raw data comes from Kaggle, *Climate Change: Earth Surface Temperature Data* (Berkeley Earth):
 https://www.kaggle.com/datasets/berkeleyearth/climate-change-earth-surface-temperature-data.
