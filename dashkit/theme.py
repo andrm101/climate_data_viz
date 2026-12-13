@@ -25,7 +25,7 @@ SEQUENTIAL = [[i / (len(RAMP) - 2), c] for i, c in enumerate(RAMP[1:])]
 # the selection never looks like a category. Pair each with a symbol and a dash style so
 # categories never rely on colour alone.
 CATEGORICAL = ["#4CC9F0", "#90BE6D", "#F3722C"]
-SYMBOLS = ["circle", "diamond", "square"]
+SYMBOLS = ["circle", "triangle-up", "square"]
 DASHES = ["solid", "dot", "dash"]
 
 

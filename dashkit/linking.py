@@ -2,11 +2,10 @@
 
 Places: a dcc.Store holds a list of selected ids. Views put the id of each point in
 `customdata=ids(...)`. Clicking a point toggles it; brushing (box / lasso) replaces the
-selection; a button clears it.
+selection.
 
 Period: a second dcc.Store holds [first_year, last_year], or None for the whole period.
-Dragging horizontally across a timeline sets it; double-clicking the timeline or the clear
-button resets it.
+Dragging horizontally across a timeline sets it; double-clicking the timeline resets it.
 
 Every view reads both stores and highlights the selection / period.
 
@@ -40,17 +39,14 @@ def _point_id(point: dict):
 
 
 def register_selection(app: Dash, store_id: str = "selection", click: list[str] = (),
-                       brush: list[str] = (), clear: str | None = None) -> None:
-    """Wire graphs to the store. `click` / `brush` are graph ids, `clear` a button id."""
-    inputs = ([Input(g, "clickData") for g in click] + [Input(g, "selectedData") for g in brush]
-              + ([Input(clear, "n_clicks")] if clear else []))
+                       brush: list[str] = ()) -> None:
+    """Wire graphs to the store. `click` / `brush` are graph ids."""
+    inputs = [Input(g, "clickData") for g in click] + [Input(g, "selectedData") for g in brush]
 
     @app.callback(Output(store_id, "data"), *inputs, State(store_id, "data"), prevent_initial_call=True)
     def _update(*args):
         selected, trigger = args[-1], ctx.triggered_id
         event = ctx.triggered[0]["value"] if ctx.triggered else None
-        if trigger == clear:
-            return []
         if trigger in click and ctx.triggered[0]["prop_id"].endswith("clickData"):
             pid = _point_id(event["points"][0]) if event else None
             if pid is None:
@@ -67,18 +63,18 @@ def period_store(store_id: str = "period") -> dcc.Store:
     return dcc.Store(id=store_id, data=None)
 
 
-def register_period(app: Dash, store_id: str = "period", brush: list[str] = (), clear: str | None = None) -> None:
+def register_period(app: Dash, store_id: str = "period", brush: list[str] = ()) -> None:
     """Wire timeline graphs (x = year) to the period store.
 
     Give those graphs `dragmode="select", selectdirection="h"` so a drag selects a time span.
     """
-    inputs = [Input(g, "selectedData") for g in brush] + ([Input(clear, "n_clicks")] if clear else [])
+    inputs = [Input(g, "selectedData") for g in brush]
 
     @app.callback(Output(store_id, "data"), *inputs, prevent_initial_call=True)
     def _update(*_):
         event = ctx.triggered[0]["value"] if ctx.triggered else None
-        if ctx.triggered_id == clear or not event or "range" not in event:
-            return None                             # cleared, or brush removed by double-click
+        if not event or "range" not in event:
+            return None                             # brush removed by double-click
         x0, x1 = sorted(event["range"]["x"])
         # Keep the years whose point lies inside the drag. Yearly points sit at x = year; monthly
         # points at x = year + (month - 1) / 12, so a drag ending in late 1945 means 1945.
