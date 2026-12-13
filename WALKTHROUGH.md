@@ -51,11 +51,22 @@ The brief asks for "we did this, then this, then went back". This is that story.
 
 | Req | Owner | User task | Gold | Dashboard | Status |
 |---|---|---|---|---|---|
-| R1 | Member 1 | Compare how fast places warmed since 1900, by season; see which places warmed alike | `Gold_R1_Trends` | R1 card + `Dashboard_R1_Trends` | **done** |
-| R2 | Member 2 | See how often extreme warm and cold months occur over time and where; cluster places by extreme profile | `Gold_R2_Extremes` | R2 card | skeleton |
-| R3 | Member 3 | Check whether the trend and extreme clusters follow geography (north–south, west–east) | `Gold_R3_Geography` | R3 card + `Dashboard_R3_Geography` | **done** |
+| R1 | Member 1 | Compare how fast places warmed since 1900, by season; see which places warmed alike | `Gold_R1_Trends` | Team steps 1, 3a + `Dashboard_R1_Trends` | **done** |
+| R2 | Member 2 | See how often extreme warm and cold months occur over time and where; cluster places by extreme profile | `Gold_R2_Extremes` | Team steps 2, 3b + `Dashboard_R2_Extremes` | **done** |
+| R3 | Member 3 | Check whether the trend and extreme clusters follow geography (north–south, west–east) | `Gold_R3_Geography` | `Dashboard_R3_Geography`; the team page's step 4 asks the same question without geography | **done** |
 
-**Storyline:** Europe is warming (R1) → extremes shift too (R2) → do the two cluster maps agree? (R1 + R2) → does geography explain why? (R3) → drill down to one place.
+**Storyline (A):** Europe is warming (R1) → extremes shift too (R2) → do the two cluster maps agree? (R1 + R2) → does geography explain why? (R3, in depth) → find your place.
+
+The team page tells the first three steps in four views, and its card titles are the headlines. The numbers behind them come from the gold tables:
+
+| Step | Headline on the page | Evidence (all of Europe) |
+|---|---|---|
+| 1 | Europe is warming, most clearly in recent decades | median warming +0.11 °C/decade since 1900, +0.21 °C/decade since 1950 |
+| 2 | Warm extreme months became more common, cold ones rarer | warm months 11 % → 25 % of months, cold months 15 % → 6 % (1900–50 against 1981–2013, mean over places) |
+| 3 | Where it warmed fastest / where warm extremes were most common | the two maps; shape = cluster |
+| 4 | Places that warmed alike did not all change alike in extremes | T2 → E1 (41 of 42 places); T3 splits E1/E2 (40/34); T1 splits E2/E3 (51/39) |
+
+The headlines are fixed claims about Europe as a whole. With a country or a season selected they can weaken (a single country can fall into one cluster). The status of each claim is visible in the view underneath it.
 
 ---
 
@@ -71,11 +82,11 @@ Data/clean/ (all countries, ~620 MB, not committed)
    ▼
 Data/gold/cells.csv + monthly.csv (shared basis, committed)
    ├─ Gold_R1_Trends.ipynb     → r1_seasonal.csv, r1_trends.csv   (Member 1)
-   ├─ Gold_R2_Extremes.ipynb   → r2_*.csv                         (Member 2, to build)
-   └─ Gold_R3_Geography.ipynb  → r3_geography.csv, r3_normals.csv (Member 3; reads R2 once built)
+   ├─ Gold_R2_Extremes.ipynb   → r2_extremes.csv, r2_profiles.csv (Member 2)
+   └─ Gold_R3_Geography.ipynb  → r3_geography.csv, r3_normals.csv (Member 3; reads R1 and R2)
    ▼
-Dashboard_Team.ipynb (one linked page, all requirements)
-Dashboard_R1_Trends.ipynb (R1 in depth)   Dashboard_R3_Geography.ipynb (R3 in depth)
+Dashboard_Team.ipynb (one linked page: the storyline in four views)
+Dashboard_R1_Trends / Dashboard_R2_Extremes / Dashboard_R3_Geography (one requirement each, in depth)
 ```
 
 The brief asks for "clustering, segmentation, classification or normalization". The table names the technique and where it happens:
@@ -85,7 +96,7 @@ The brief asks for "clustering, segmentation, classification or normalization". 
 | Aggregation / deduplication | Gold_Shared, step 2 | Cities that share a Berkeley Earth grid cell are merged, so no area counts twice. This is the non-standard step worth explaining. |
 | **Normalisation** | Gold_Shared, step 3 | Each temperature becomes an anomaly against that cell's own 1951–80 mean for the same calendar month. |
 | **Segmentation** | Gold_R1, step 1; Gold_R3, step 2; the dashboards | Months are grouped into seasons; years into decades and user-brushed periods; places into latitude, longitude and continentality bands. |
-| **Clustering** | Gold_R1, step 3 (R2 will add its own) | k-means on decade paths, with k chosen by silhouette. |
+| **Clustering** | Gold_R1, step 3; Gold_R2 for the extreme profile | k-means on decade paths, with k chosen by silhouette. |
 | Classification (R2) | Gold_R2 | Months are labelled extreme warm, extreme cold or normal. |
 
 The data is **spatio-temporal** (latitude and longitude × 114 years of months) and **multidimensional** (cell × year × month or season). It is **multivariate** in its derived measures: temperature, anomaly, uncertainty, rates per season, clusters, continentality (annual temperature range), and extreme counts (R2).
@@ -96,52 +107,50 @@ The data is **spatio-temporal** (latitude and longitude × 114 years of months) 
 
 All dashboards are built from `dashkit/`:
 - `theme`: colour-blind-safe colours plus a shape and line style per category;
-- `layout`: accessible chart cards with a caption, and a status line;
+- `layout`: chart cards (title, question, chart) and, on the detail pages, a status line;
 - `linking`: shared place selection and time period.
 
 ### `Dashboard_Team.ipynb`: the one linked page the brief asks for
 
-| Card | Owner | Shows | Interaction |
-|---|---|---|---|
-| Map | shared | Mean anomaly in the chosen period; shape = trend cluster | click = select a place |
-| R1 | Member 1 | Yearly anomaly per trend cluster | **time brush**: drag horizontally |
-| R2 | Member 2 | *Placeholder*: monthly anomalies (to become extreme counts) | **time brush** |
-| R3 | Member 3 | Geography plane: continentality (west–east) against latitude (north–south); shape = trend cluster | box-select places |
+The page follows the storyline in four steps; each card title is the headline of its step.
 
-- **Shared state:** one store holds the **selected places** and another the **period**. Every card reads both, so there is one map and one time brush for the whole team, as the research-question document asks.
-- **Status line:** states the current filters in words.
-- **Replacing a placeholder:** a member edits only their view function and keeps its signature.
+| Step | Card | Owner | Shows | Interaction |
+|---|---|---|---|---|
+| 1 | Europe is warming, most clearly in recent decades | R1 · Member 1 | Yearly anomaly per trend cluster, in the chosen season | **time brush**: drag horizontally |
+| 2 | Warm extreme months became more common, cold ones rarer | R2 · Member 2 | Share of extreme warm and cold months, 10-year means, with the 10 % baseline | **time brush** |
+| 3a | Where it warmed fastest | R1 | Map: warming rate in the chosen period and season; shape = trend cluster | click = select a place |
+| 3b | Where warm extremes were most common | R2 | Map: share of extreme warm months in the chosen period; shape = extreme cluster | click = select a place |
+| 4 | Places that warmed alike did not all change alike in extremes | R1 + R2 | Each trend cluster split by extreme cluster, with counts | follows the selection and country |
+
+- **Shared state:** one store holds the **selected places** and another the **period**. Every card reads both: a selected place is ringed on both maps, drawn as a line on both timelines and counted as its own bar in step 4.
+- **Period:** a brush recalculates both maps. With no brush the period is 1900–2013, the one the research question names. Brushes shorter than 10 years are widened, as in the R1 dashboard.
+- **Why four steps:** each answers one question of the storyline, so the page can be read top to bottom by someone who has never seen the data. Everything that needs more than one number to read (seasons, geography, bands, per-country stripes) lives in the detail dashboards, one click away, and the filters travel with the user.
 
 ### `Dashboard_R1_Trends.ipynb`: R1 in depth (Member 1)
 
-It has five views, one per user task:
+It has four views, one per user task:
 - **T1:** a full-width timeline, which is the **time brush**.
 - **T2:** a map of warming rates.
 - **T3:** warming stripes.
-- **T4:** winter against summer rate.
-- **T5:** trend-cluster paths.
+- **T4:** trend-cluster paths.
 
 When the user brushes a period, **every warming rate on the page is recalculated for that period**. The question then becomes "how fast did places warm between 1980 and 2012?". The status line reads the answer aloud in a sentence, for example:
 
-> Whole year, all of Europe, 1980-2012: places warmed by a median +0.39 °C per decade (range +0.17 to +0.59); winters warmed faster than summers in 12% of places.
+> Whole year, all of Europe, 1980-2012: places warmed by a median +0.39 °C per decade (range +0.17 to +0.59)
 
 ### `Dashboard_R3_Geography.ipynb`: R3 in depth (Member 3)
 
-Port **8053**; the team dashboard's *Geography* button opens it and its *Team dashboard* button goes back, carrying the filters both ways. It has six views, one per user task:
-- **G1:** a map coloured by continentality, shape = cluster.
-- **G2:** the geography plane, continentality against latitude (the same view as the team card).
-- **G3:** stacked bars, the cluster mix per latitude, longitude or continentality band.
-- **G4:** each place's warming rate, or its rise in warm-extreme months, against the chosen geography measure, with a fit line and Spearman ρ.
-- **G5:** the yearly temperature cycle (1951–80 normals) per cluster.
-- **G6:** each trend cluster split by extreme cluster: do the two cluster maps agree?
+Port **8053**; the team dashboard's *Geography* button opens it and its *Team dashboard* button goes back, carrying the filters both ways. It has three views, one per user task:
+- **G1:** the geography plane, continentality against latitude, shape and colour = cluster.
+- **G2:** each place's warming rate, or its rise in warm-extreme months, against the chosen geography measure, with a fit line and Spearman ρ.
+- **G3:** each trend cluster split by extreme cluster: do the two cluster maps agree?
 
 **Controls follow one rule: a control in the top bar changes every chart; a control inside a card changes only that card.**
-- **Top bar:** *Group places by*, how they warmed (R1's trend clusters) or how their extremes changed (R2's extreme clusters), plus country, *Clear places* and *Team dashboard*. R3 has no groups of its own: its requirement is to test whether R1's and R2's groups follow geography, so this switch chooses which one is tested. G6 always compares both and says so.
-- **G3 card:** *Bands of* latitude, longitude or continentality.
-- **G4 card:** *Compare* (warming since 1900 in the whole year, winter or summer, or the rise in warm-extreme months) *against* a geography measure.
-- **Why there is no season in the top bar:** only G4 uses a season, so it became one of G4's *Compare* choices. An earlier version had season, measure and outcome in the top bar; most charts ignored them, which made the page look broken. A hidden field still carries the team dashboard's season both ways, as in the R2 dashboard.
+- **Top bar:** *Group places by*, how they warmed (R1's trend clusters) or how their extremes changed (R2's extreme clusters), plus country and *Team dashboard*. R3 has no groups of its own: its requirement is to test whether R1's and R2's groups follow geography, so this switch chooses which one is tested. G3 always compares both and says so.
+- **G2 card:** *Compare* (warming since 1900 in the whole year, winter or summer, or the rise in warm-extreme months) *against* a geography measure.
+- **Why there is no season in the top bar:** only G4 uses a season, so it became one of G2's *Compare* choices. An earlier version had season, measure and outcome in the top bar; most charts ignored them, which made the page look broken. A hidden field still carries the team dashboard's season both ways, as in the R2 dashboard.
 
-Places are selected by map clicks or by box-selecting in G2 or G4. There is no time brush, because geography does not change over time; a hidden period store keeps the team's period for the way back. The status line states the answer, for example:
+Places are selected by clicking or box-selecting in G1, or box-selecting in G2. There is no time brush, because geography does not change over time; a hidden period store keeps the team's period for the way back. The status line states the answer, for example:
 
 > Trend clusters (R1), all of Europe: latitude explains 52% and continentality 52% of the differences between clusters (η²). Summer (Jun-Aug) warming since 1900 vs latitude: ρ = -0.72 (strongly negative).
 
@@ -171,19 +180,15 @@ For each view: what it shows, why, the alternatives considered, and why they wer
 - **Why:** Ed Hawkins' format is familiar to the public, which suits our journalist users and the brief's visual-literacy point. It shows 36 countries × 114 years without overplotting.
 - **Alternative:** a line chart with 36 lines. Rejected: overplotting, and it needs a legend.
 
-### T4 · Winter against summer
-- **Shows:** a scatter of winter against summer rate in the chosen period, on equal axes, with a "winter = summer" diagonal and labelled halves.
-- **Why:** the research question asks "by season". The diagonal turns that into "which side of the line is the point on?".
-- **Alternatives:**
-  - **Grouped bars per place.** Rejected: 211 pairs of bars won't fit.
-  - **A map of winter minus summer.** Rejected: it loses the size of each rate. It could be a future view.
-
-### T5 · Trend clusters
+### T4 · Trend clusters
 - **Shows:** the decade path of each k-means cluster, with colour, line style **and** marker. These are exactly the vectors the clustering compared, so the view shows *why* places were grouped together.
 - **Alternatives:**
   - **A dendrogram.** Rejected: hard to read for non-experts, and it shows how groups merge, not what their warming looks like.
   - **Parallel coordinates over 211 places.** Rejected: overplotting.
-- **Wording:** clusters show similarity, not cause; the caption says so.
+- **Wording:** clusters show similarity, not cause (state this in the report).
+
+### Considered and cut: winter against summer
+A scatter of winter against summer rate (with a "winter = summer" diagonal) answered "which season warmed faster?". It was cut to keep the dashboard digestible: season is already a filter on every view, and the seasonal result is a one-line finding for the report (T2 is winter-led, T1 summer-led, from `Gold_R1_Trends`). It can come back as a future view.
 
 ### Rules applied to every R1 view
 - **Rates need at least 10 years.** Shorter brushes are widened, and the status line explains why.
@@ -195,48 +200,31 @@ For each view: what it shows, why, the alternatives considered, and why they wer
 
 **The key decision: west–east is measured as continentality, not only longitude.** The research question says "Atlantic vs. continental", which is about the ocean's influence, not a meridian. The annual temperature range measures exactly that: the ocean damps the seasonal cycle. It follows longitude (ρ = +0.88) but also separates places at the same longitude: Trondheim (9° E) is maritime (14 °C), Oslo (10° E) is not (21 °C). One honest nuance: Norway's maritime coast still belongs to T3, so in the far north latitude outweighs the Atlantic. Longitude stays available in G3 and G4. Conrad's continentality index was rejected because it divides by sin(latitude), mixing north–south into the west–east measure.
 
-### G1 · Map coloured by continentality
-- **Shows:** where Europe is maritime (dark) and continental (yellow); the cluster as shape. Where shapes change where colours change, the clusters follow the Atlantic–continental gradient.
-- **Colour:** the team's sequential heat scale (Palette C): dark = maritime, bright = continental. Sequential, because continentality runs from small to large with no meaningful midpoint.
-- **Alternatives:**
-  - **Colour = cluster, no continentality.** Rejected: the shared map already shows clusters; this view must show the geography they are compared with.
-  - **A choropleth of continentality by country.** Rejected: Russia and France each span maritime and continental parts.
-
-### G2 · Geography plane (continentality × latitude), also the team card
-- **Shows:** R3's two directions as two axes. Clusters in separate corners follow geography; overlap means they do not. Dotted lines mark the band limits.
-- **Why not latitude × longitude?** That plane *is* the map (G1). Replacing longitude by continentality turns position into climate.
+### G1 · Geography plane (continentality × latitude)
+- **Shows:** R3's two directions as two axes. Clusters in separate corners follow geography; overlap means they do not. The ends are labelled maritime and continental.
+- **Why not latitude × longitude?** That plane *is* the map, which the team page already shows. Replacing longitude by continentality turns position into climate.
 - **Alternatives:**
   - **The placeholder: warming rate against latitude.** Rejected: T1 and T2 sit at the same latitudes, so it could not show the west–east split, which is half of the answer.
   - **Box plots of latitude per cluster.** Rejected: one direction at a time, and no single places to select.
 
-### G3 · Cluster mix per band (100 % stacked bars)
-- **Shows:** for each band (south / centre / north, west / centre / east, maritime / transitional / continental) the share of places in each cluster, with counts. The caption gives η².
-- **Why:** gives the quotable numbers ("49 of 54 maritime places are T1") and an effect size, not just a picture.
-- **Accessibility:** hatching repeats the colour; counts are written in the bars.
-- **Alternatives:**
-  - **A heatmap cross-table.** Rejected: colour intensity is harder to compare than bar length.
-  - **Grouped bars.** Rejected: part-to-whole is the question, which stacked 100 % bars show directly.
-
-### G4 · Warming rate or rise in extremes against a geography measure
+### G2 · Warming rate or rise in extremes against a geography measure
 - **Shows:** whether the *pace* of warming (R1, per season) or the *rise in warm-extreme months* (R2) follows geography. A dashed fit line and Spearman ρ.
 - **Key findings:** summer warming falls with latitude (ρ = −0.72); winter warming rises with continentality (ρ = +0.68); but the rise in warm extremes *falls* with continentality (ρ = −0.68). Inland places warmed fastest yet gained the fewest warm extremes, because their temperatures swing so much that the same warming crosses their own 90th percentile less often.
 - **Alternatives:**
-  - **A map of rates.** Rejected: R1's T2 already shows it; a scatter shows the *relation* with one geography measure.
+  - **A map of rates.** Rejected: the team page already shows it; a scatter shows the *relation* with one geography measure.
   - **Pearson r.** Rejected: the relation is curved (continental places speed up steeply above about 25 °C).
-- **Wording:** the caption says a relation shows where it warmed faster, not why.
+- **Wording:** a relation shows where it warmed faster, not why (state this in the report).
 
-### G5 · Yearly cycle per cluster
-- **Shows:** the 1951–80 average temperature of each cluster, month by month, and its annual range in the legend.
-- **Why:** turns "continentality" into the year a reader knows: mild winters by the Atlantic, cold winters and hot summers inland. This serves the brief's visual-literacy point.
-- **Alternative:** a polar (circular) year chart. Rejected: less familiar, and it makes the amplitude harder to compare.
-
-### G6 · Agreement of trend and extreme clusters
-- **Shows:** one bar per trend cluster, split by extreme cluster, with Cramér's V in the caption. This is the second half of the research question: do places that warmed alike also change alike in extremes?
+### G3 · Agreement of trend and extreme clusters (also team step 4)
+- **Shows:** one bar per trend cluster, split by extreme cluster. This is the second half of the research question: do places that warmed alike also change alike in extremes?
 - **Finding:** partly (V = 0.56). The continental south-east (T2) and the maritime west (T1) agree; the north-east (T3) splits between E1 and E2.
 - **Colours:** extreme clusters use green, white and grey, exactly as in the R2 dashboard, so E1 looks the same everywhere.
 - **Alternatives:**
   - **Two maps side by side.** Rejected: the reader has to compare 211 points by eye; the bars count them.
   - **A heatmap of the cross-table.** Rejected: colour intensity is harder to read than bar length, and the colour channel is already used for the clusters.
+
+### Considered and cut
+- **Map coloured by continentality, cluster mix per band (stacked bars), yearly temperature cycle per cluster.** They are sound but add depth the committee does not need: the plane shows the same separation, and the numbers they gave (for example "all 51 places west of 5° E are T1") stay in `Gold_R3_Geography.ipynb` for the report. `r3_normals.csv` is still built but no longer shown.
 
 ### Rules applied to every R3 view
 - **Same baseline:** continentality uses the same 1951–80 normal as the anomalies.
@@ -252,14 +240,14 @@ For each view: what it shows, why, the alternatives considered, and why they wer
   - The palette check passes for protanopia and deuteranopia. Blue and green are close under tritanopia, which is why shapes are also used.
 - **Contrast:** every text and mark colour passes WCAG AA (≥ 3:1 for marks) on white.
 - **Screen readers:**
-  - Every chart is an HTML `<figure>` with a caption.
+  - Every chart is an HTML `<figure>`.
   - The status line is announced whenever it changes (`role="status"`, `aria-live`).
   - Controls have labels.
 - **Visual literacy:**
   - Each view's subtitle is the question it answers.
   - The status line gives the answer as a sentence.
   - Familiar formats: warming stripes and maps.
-  - R1/T4 label the halves of the plot; R3/G2 labels the maritime, transitional and continental bands.
+  - R3/G1 labels the maritime and continental ends of its x axis.
 
 ---
 
@@ -267,23 +255,23 @@ For each view: what it shows, why, the alternatives considered, and why they wer
 
 All numbers below come from the dashboard. Add a screenshot of each step.
 
-1. **Open `Dashboard_R1_Trends`** (whole year, 1900–2013): places warmed by a median **+0.11 °C/decade** (range +0.06 to +0.18). Winters warmed faster than summers in 33% of places.
-2. **Brush 1980–2012 on the timeline:** the median rate rises to **+0.39 °C/decade** (range +0.17 to +0.59), about 3.5× the century rate, so warming accelerated. Winters warmed faster in only **12%** of places, so recent warming is led by summers.
-3. **Box-select the T3 points** (Russia, Poland, Germany) in the season scatter: their median rate over 1980–2012 is +0.42 °C/decade. The selection's trend line on the timeline confirms it.
+1. **Open `Dashboard_R1_Trends`** (whole year, 1900–2013): places warmed by a median **+0.11 °C/decade** (range +0.06 to +0.18).
+2. **Brush 1980–2012 on the timeline:** the median rate rises to **+0.39 °C/decade** (range +0.17 to +0.59), about 3.5× the century rate, so warming accelerated.
+3. **Click places on the map** (for example in Russia, Poland, Germany): the status line gives their median rate and the timeline draws their trend for the chosen period.
 4. **Across clusters since 1900:**
-   - T2 (Russia, Ukraine, Romania) warmed fastest in winter (median 0.148 °C/decade);
+   - T2 (Russia, Ukraine, Romania) warmed fastest in winter (median 0.148 °C/decade, from `Gold_R1_Trends`);
    - T1 (Spain, France, Italy) warmed fastest in summer (0.135).
 
    This is a seasonal story a journalist can localise.
 
-### Example use case (R3)
+### Example use case (team page and R3)
 
-1. **Open `Dashboard_R3_Geography`** (trend clusters, whole year): latitude explains 52% and continentality 52% of the differences between clusters. G2 shows three areas: T1 on the maritime left, T3 at the top right, T2 at the bottom right.
-2. **G3, bands of continentality:** 49 of the 54 maritime places are T1; only 1 of the 82 continental places is. Switch G3 to longitude: all 51 places west of 5° E are T1.
-3. **G4, compare summer warming against latitude:** ρ = −0.72. The south warmed fastest in summer. **Compare winter warming against continentality:** ρ = +0.68. Inland places warmed fastest in winter.
-4. **Box-select the continental north-east in G2** (annual range above 24 °C, north of 55° N): 20 places, all T3. G5 shows their January normal near −10 °C against about +4 °C for T1. That is the room continental winters have to warm.
-5. **Group places by how their extremes changed (R2):** latitude now explains only 31 %, continentality 62 %. **G4, compare the rise in warm extremes against continentality:** ρ = −0.68. Inland places warmed fastest but gained the fewest warm-extreme months.
-6. **G6:** T2 is almost all E1 and T1 almost all E2/E3, but T3 splits (Cramér's V = 0.56). The answer to the research question is "partly", and geography says where.
+1. **Open `Dashboard_Team`:** step 1 shows the anomaly rising, most clearly after 1980; step 2 shows warm extreme months going from about 11 % to about 25 % of months while cold ones fall from about 15 % to 6 %.
+2. **Brush 1980–2012 on either timeline:** both maps recalculate for that period (add a screenshot, and quote the numbers from the hover text).
+3. **Step 4:** T2 is almost all E1 and T1 almost all E2/E3, but T3 splits between E1 and E2. Places that warmed alike did not all change alike in extremes.
+4. **Click *Geography*** (filters carried over): **G1** shows T1 on the maritime left, T3 at the top right and T2 at the bottom right; latitude explains 52 % and continentality 52 % of the differences between trend clusters (status line).
+5. **G2, summer warming against latitude:** ρ = −0.72. The south warmed fastest in summer. **Winter warming against continentality:** ρ = +0.68.
+6. **Group places by how their extremes changed (R2):** latitude now explains only 31 %, continentality 62 %. **G2, the rise in warm extremes against continentality:** ρ = −0.68. Inland places warmed fastest but gained the fewest warm-extreme months. **G3:** Cramér's V = 0.56, "partly", and geography says where.
 
 ---
 
@@ -292,17 +280,17 @@ All numbers below come from the dashboard. Add a screenshot of each step.
 | Brief asks for | Status |
 |---|---|
 | Spatio-temporal, multivariate data; clustering / segmentation / normalisation | ✅ Section 3 |
-| One RQ, ≥ 1 requirement per member, one storyline | ✅ Section 2 (R2 to build) |
+| One RQ, ≥ 1 requirement per member, one storyline | ✅ Section 2 (storyline A, headlines on the team page) |
 | Domain users and literature | ✅ Journalists and communicators; add references for R2 |
 | Linked views, brushing, filters | ✅ Shared place selection + time brush (Section 4) |
 | Accessibility | ✅ Section 6 |
-| Alternatives per view | ✅ R1 (Section 5), R3 (Section 5b); R2 to add |
+| Alternatives per view | ✅ R1 (Section 5), R3 (Section 5b); R2 and the team page to add |
 | Five Design Sheets | ⬜ Each member sketches their views; sheets 2–4 can use the rejected alternatives |
 | Report (2–4 pages, double column), use case + snapshot | ⬜ Sections 1, 3, 5, 7 are drafts |
 | Video ≤ 4 min; zip + PDF to DigitalEksam by **22 Dec, 08:00** | ⬜ |
 
 **Next steps per member:**
-- **Member 2:** fill in `Gold_R2_Extremes.ipynb` (extreme definition → counts → E-clusters), then replace `r2_view` in `Dashboard_Team`.
+- **Member 2:** done (gold, dashboard, team steps 2 and 3b). Still to write: a section in `GOLD.md`, the design rationale and alternatives for the R2 views (like Sections 5 and 5b), and the exam answers.
 - **Member 3:** done, including R2's extreme clusters. Rerun `Gold_R3_Geography.ipynb` whenever R1 or R2 change their gold tables.
 - **Everyone:** write a section in `GOLD.md` for each new decision.
 
@@ -318,7 +306,9 @@ All numbers below come from the dashboard. Add a screenshot of each step.
 - **"Why continentality, not longitude?" (R3)** The question is "Atlantic vs. continental": the ocean's influence, not a meridian. The annual temperature range measures that influence directly; it follows longitude (ρ = +0.88) but also separates places at the same longitude, such as Trondheim and Oslo. Longitude is still offered in G3 and G4.
 - **"How do you know the clusters follow geography and it isn't chance?" (R3)** η² ≈ 0.5 for both directions (Kruskal–Wallis p < 10⁻²⁴), and the cross-tables are near-clean: all 51 places west of 5° E are T1. The clustering never saw coordinates, only temperature paths, so the geographic split is independent evidence. The p-values are optimistic because neighbouring cells are correlated, so the argument rests on η² and the tables.
 - **"Inland places warmed fastest, so why did they get the fewest new warm extremes?" (R3)** An extreme month is defined against the place's own 1951–80 spread (R2). Continental temperatures swing widely from year to year, so the same warming crosses that place's 90th percentile less often; by the steady Atlantic, a small warming already makes warm extremes common.
-- **"Why several dashboards?" The team page answers the whole research question in one linked view (the brief's coherent storyline). The R1 and R3 pages are the in-depth tools for one requirement each. Both use the same data and `dashkit`.
+- **"Why several dashboards?" The team page tells the storyline in four views (the brief's coherent storyline). The R1, R2 and R3 pages are the in-depth tools for one requirement each. All use the same data and `dashkit`.
+- **"Why only four views on the team page?"** Each answers one question of the story, in the order a journalist would ask it. More views (seasons, geography bands, stripes) are one click away, with the filters carried over.
+- **"Why did you cut views?"** To make the dashboards digestible for the committee: a view stayed only if it answers a user task the story needs. The cut ones (winter against summer, bands, yearly cycle) are listed in Sections 5 and 5b with the reason, and their numbers stay in the gold notebooks.
 
 ## 10. Limits and future work
 
@@ -331,7 +321,7 @@ All numbers below come from the dashboard. Add a screenshot of each step.
 - **Future work:**
   - newer data;
   - precipitation or heat-index data;
-  - a winter-minus-summer map;
+  - a winter-minus-summer map or the winter-against-summer scatter;
   - an uncertainty view (Option B's idea).
 
 ## References (verify before citing)

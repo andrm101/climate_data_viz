@@ -20,9 +20,10 @@ Each gold notebook writes every step as **Finding/Decision → Why → code**, e
 | `monthly.csv` | Gold_Shared | 287,804 | grid cell × month (Jan 1900 – Aug 2013) | done |
 | `r1_seasonal.csv` | Gold_R1_Trends | 71,740 | grid cell × year × season | done |
 | `r1_trends.csv` | Gold_R1_Trends | 211 | grid cell | done |
-| `r2_extremes.csv`, `r2_profiles.csv` | Gold_R2_Extremes | – | cell × year, cell | **Member 2: to build** |
+| `r2_extremes.csv` | Gold_R2_Extremes | 24,054 | grid cell × year | done |
+| `r2_profiles.csv` | Gold_R2_Extremes | 211 | grid cell | done |
 | `r3_geography.csv` | Gold_R3_Geography | 211 | grid cell | done |
-| `r3_normals.csv` | Gold_R3_Geography | 2,532 | grid cell × calendar month | done |
+| `r3_normals.csv` | Gold_R3_Geography | 2,532 | grid cell × calendar month | done (no longer shown in a dashboard) |
 
 ## Shared basis (`Gold_Shared.ipynb`)
 
@@ -108,15 +109,12 @@ Each gold notebook writes every step as **Finding/Decision → Why → code**, e
 
 **`r1_trends.csv`** has one row per grid cell. Columns: `grid_id`, `rate_annual`, `rate_winter`, `rate_summer`, `rate_annual_1950` (all in °C/decade) and `trend_cluster` (T1–T3).
 
-## R2 – Extremes (`Gold_R2_Extremes.ipynb`, Member 2) – to build
+## R2 – Extremes (`Gold_R2_Extremes.ipynb`, Member 2)
 
-The skeleton loads the shared tables and lists the steps:
-1. define an extreme month;
-2. count extremes per cell and year;
-3. cluster cells by their extreme profile (name the clusters **E1…Ek**);
-4. checks and save.
-
-Document each decision here in the same format.
+The notebook holds the full decisions; this is the summary the dashboards rely on. **Member 2: expand each point here in the same format as the other sections.**
+- **Definition:** a month is *extreme warm* when it is warmer than the warmest 10 % of that place's same calendar month in 1951–80, and *extreme cold* when colder than the coldest 10 %. The baseline therefore gives 10 % of each by construction.
+- **`r2_extremes.csv`:** one row per grid cell × year: `grid_id`, `year`, `months`, `warm`, `cold` (counts of extreme months).
+- **`r2_profiles.csv`:** one row per grid cell: `warm_before`, `warm_after`, `cold_before`, `cold_after` (shares before 1951 and after 1980) and `extreme_cluster` (E1–E3, k-means).
 
 ## R3 – Geography (`Gold_R3_Geography.ipynb`, Member 3)
 
