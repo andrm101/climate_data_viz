@@ -291,7 +291,7 @@ All numbers below come from the dashboard. Add a screenshot of each step.
 | Linked views, brushing, filters | ✅ Shared place selection + time brush (Section 4) |
 | Accessibility | ✅ Section 6 |
 | Alternatives per view | R1 and R3 below, with the team layout and R2 in the report and sketches |
-| Five Design Sheets | [Retrospective design sketches](Five_Design_Sheets.pdf), reconstructed after implementation |
+| Five Design Sheets | Retrospective design sketches, reconstructed after implementation |
 | Report (2–4 pages, double column), use case + snapshot | [Report](Report.pdf) with two dashboard snapshots |
 | Video ≤ 4 min; zip + PDF to DigitalEksam by **22 Dec, 08:00** | ⬜ |
 
