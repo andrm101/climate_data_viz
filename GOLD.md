@@ -36,7 +36,7 @@ Each gold notebook writes every step as **Finding/Decision → Why → code**, e
   - Before 1900 the uncertainty is ±1–4 °C (`CLEANING.md`, "Deliberately not changed").
 
 ### 2. One row per grid cell (deduplicated on `grid_id`)
-- **Finding:** the 580 European cities sit in only 211 grid cells. Cities in one cell have identical values (`CLEANING.md`, step 7).
+- **Finding:** the 581 European city locations (580 distinct names) sit in only 211 grid cells. Cities in one cell have identical values (`CLEANING.md`, step 7).
 - **Decision:** the unit of analysis is the grid cell.
   - City names are kept as a label: up to 3 names, then "+N".
   - A cell that spans a border takes its most common country.
@@ -155,7 +155,7 @@ The notebook holds the full decisions; this is the summary the dashboards rely o
 
   | Measure | η² | Median T1 | Median T2 | Median T3 |
   |---|---:|---:|---:|---:|
-  | Latitude | 0.53 | 44° N | 46° N | 54° N |
+  | Latitude | 0.52 | 44° N | 46° N | 54° N |
   | Longitude | 0.57 | 3° E | 33° E | 24° E |
   | Continentality | 0.52 | 16 °C | 25 °C | 24 °C |
 
@@ -192,7 +192,7 @@ The notebook holds the full decisions; this is the summary the dashboards rely o
   - T2 (continental south-east) is almost entirely E1 (41 of 42);
   - T1 (maritime west and south) is almost entirely E2 or E3 (90 of 95);
   - T3 (north-east) splits between E1 (40) and E2 (34): there, places that warmed alike did **not** change alike in extremes.
-- **Result, extremes against the warming rate:** the rise in warm-extreme months is largest by the Atlantic and smallest inland (Spearman ρ = −0.68 with continentality), although inland places warmed *faster* (step 4: ρ = +0.64). An extreme is measured against the place's own year-to-year swings: continental temperatures swing widely, so the same warming pushes fewer months past the 90th percentile. Cold extremes fell everywhere, with little geographic pattern (|ρ| ≤ 0.37).
+- **Result, extremes against the warming rate:** the rise in warm-extreme months is largest by the Atlantic and smallest inland (Spearman ρ = −0.68 with continentality), although inland places warmed *faster* (step 4: ρ = +0.64). Local percentile thresholds may contribute to this pattern, but annual range measures seasonality and the correlations do not establish a cause. Cold extremes fell everywhere, with little geographic pattern (|ρ| ≤ 0.37).
 
 ### Tables
 

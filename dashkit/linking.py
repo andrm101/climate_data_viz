@@ -7,7 +7,8 @@ selection.
 Period: a second dcc.Store holds [first_year, last_year], or None for the whole period.
 Dragging horizontally across a timeline sets it; double-clicking the timeline resets it.
 
-Every view reads both stores and highlights the selection / period.
+All pages carry the selected places and period. Cluster membership and geography
+use fixed reference periods.
 
 Across dashboards: links to another dashboard carry the filters in the address
 (`state_query`); the opened dashboard reads them once, on load (`register_url_state`).
@@ -17,7 +18,7 @@ import math
 from urllib.parse import parse_qs, urlencode
 
 import pandas as pd
-from dash import Dash, Input, Output, State, ctx, dcc
+from dash import Dash, Input, Output, State, ctx, dcc, no_update
 
 
 def ids(values: pd.Series) -> list:
@@ -48,11 +49,13 @@ def register_selection(app: Dash, store_id: str = "selection", click: list[str] 
         selected, trigger = args[-1], ctx.triggered_id
         event = ctx.triggered[0]["value"] if ctx.triggered else None
         if trigger in click and ctx.triggered[0]["prop_id"].endswith("clickData"):
-            pid = _point_id(event["points"][0]) if event else None
+            pid = _point_id(event["points"][0]) if event and event.get("points") else None
             if pid is None:
                 return selected
             return [s for s in selected if s != pid] if pid in selected else selected + [pid]
         if trigger in brush:
+            if event == {"points": []}:  # Plotly can emit this on figure redraw
+                return no_update
             if not event:                       # brush cleared by double-click: keep the selection
                 return selected
             return sorted({_point_id(p) for p in event["points"] if _point_id(p) is not None})
@@ -73,6 +76,8 @@ def register_period(app: Dash, store_id: str = "period", brush: list[str] = ()) 
     @app.callback(Output(store_id, "data"), *inputs, prevent_initial_call=True)
     def _update(*_):
         event = ctx.triggered[0]["value"] if ctx.triggered else None
+        if event == {"points": []}:  # A redraw can follow a valid brush with this event
+            return no_update
         if not event or "range" not in event:
             return None                             # brush removed by double-click
         x0, x1 = sorted(event["range"]["x"])

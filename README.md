@@ -26,11 +26,11 @@ pip install -r requirements.txt
 In VS Code, select `.venv` as the notebook kernel.
 
 ## Run the dashboards (no raw data needed)
-The gold tables are committed. Open a dashboard notebook and **Run All**; the last cell prints the link.
+The gold tables are committed. Use **Run All** in each of the four dashboard notebooks with a separate kernel for each. Leave all four running so the links between pages work. Start with the team page.
 
 | Notebook | What | URL |
 |---|---|---|
-| `Dashboard_Team.ipynb` | The one linked team page: the storyline in five steps (warming, extremes, twin maps, agreement, coast against inland) | http://127.0.0.1:8050 |
+| `Dashboard_Team.ipynb` | The one linked team page: the storyline in five steps (warming, extremes, twin maps, agreement, geographic bands) | http://127.0.0.1:8050 |
 | `Dashboard_R1_Trends.ipynb` | R1 in depth (Member 1): 4 views, time brush recalculates every rate | http://127.0.0.1:8051 |
 | `Dashboard_R2_Extremes.ipynb` | R2 in depth (Member 2): 3 views on extreme warm and cold months | http://127.0.0.1:8052 |
 | `Dashboard_R3_Geography.ipynb` | R3 in depth (Member 3): 4 views on whether the trend and extreme clusters follow geography | http://127.0.0.1:8053 |
@@ -69,7 +69,7 @@ dashkit/              shared dashboard building blocks, research-question indepe
 
 ## Working on your requirement
 1. Build your gold table in your `Gold_R*.ipynb`. For each step, write a **Decision** and a **Why**, add `assert` checks, and record the decisions in `GOLD.md`.
-2. In `Dashboard_Team.ipynb`, replace your placeholder view function. Keep its signature and graph id, and linking keeps working.
+2. Keep the graph IDs stable when editing the five team steps. Run `python -m pytest -q tests` to check the shared selection callbacks.
 3. Use `dashkit` rather than copying styles. **Always pass point ids as `customdata=linking.ids(df["grid_id"])`**: a raw pandas column silently breaks click and brush selection.
 4. Work in your own notebooks to avoid notebook merge conflicts. Coordinate before editing `Dashboard_Team.ipynb`, because everyone touches it.
 
