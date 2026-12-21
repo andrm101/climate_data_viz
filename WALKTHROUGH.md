@@ -120,9 +120,9 @@ The page follows the storyline in four steps; each card title is the headline of
 | 2 | Warm extreme months became more common, cold ones rarer | R2 · Member 2 | Share of extreme warm and cold months, 10-year means, with the 10 % baseline | **time brush** |
 | 3a | Where it warmed fastest | R1 | Map: warming rate in the chosen period and season; shape = trend cluster | click = select a place |
 | 3b | Where warm extremes were most common | R2 | Map: share of extreme warm months in the chosen period; shape = extreme cluster | click = select a place |
-| 4 | Places that warmed alike did not all change alike in extremes | R1 + R2 | Each trend cluster split by extreme cluster, with counts | follows the selection and country |
+| 4 | Places that warmed alike did not all change alike in extremes | R3 · Member 3 (uses R1 + R2) | Each trend cluster split by extreme cluster, with counts | follows the selection and country |
 
-- **Shared state:** one store holds the **selected places** and another the **period**. Every card reads both: a selected place is ringed on both maps, drawn as a line on both timelines and counted as its own bar in step 4.
+- **Shared state:** one store holds the **selected places** and another the **period**. Every card reads both: a selected place is ringed on both maps, drawn as a line on the warming timeline, shown alone on the extremes timeline and counted as its own bar in step 4.
 - **Period:** a brush recalculates both maps. With no brush the period is 1900–2013, the one the research question names. Brushes shorter than 10 years are widened, as in the R1 dashboard.
 - **Why four steps:** each answers one question of the storyline, so the page can be read top to bottom by someone who has never seen the data. Everything that needs more than one number to read (seasons, geography, bands, per-country stripes) lives in the detail dashboards, one click away, and the filters travel with the user.
 
@@ -148,7 +148,7 @@ Port **8053**; the team dashboard's *Geography* button opens it and its *Team da
 **Controls follow one rule: a control in the top bar changes every chart; a control inside a card changes only that card.**
 - **Top bar:** *Group places by*, how they warmed (R1's trend clusters) or how their extremes changed (R2's extreme clusters), plus country and *Team dashboard*. R3 has no groups of its own: its requirement is to test whether R1's and R2's groups follow geography, so this switch chooses which one is tested. G3 always compares both and says so.
 - **G2 card:** *Compare* (warming since 1900 in the whole year, winter or summer, or the rise in warm-extreme months) *against* a geography measure.
-- **Why there is no season in the top bar:** only G4 uses a season, so it became one of G2's *Compare* choices. An earlier version had season, measure and outcome in the top bar; most charts ignored them, which made the page look broken. A hidden field still carries the team dashboard's season both ways, as in the R2 dashboard.
+- **Why there is no season in the top bar:** only G2 uses a season, so it became one of G2's *Compare* choices. An earlier version had season, measure and outcome in the top bar; most charts ignored them, which made the page look broken. A hidden field still carries the team dashboard's season both ways, as in the R2 dashboard.
 
 Places are selected by clicking or box-selecting in G1, or box-selecting in G2. There is no time brush, because geography does not change over time; a hidden period store keeps the team's period for the way back. The status line states the answer, for example:
 
