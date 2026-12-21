@@ -59,6 +59,7 @@ Put its 5 CSVs in `Data/`.
 Data/                 raw CSVs (git-ignored)
 Data/clean/           cleaned tables (git-ignored)
 Data/gold/            analysis-ready tables (committed)
+dashboard_common.py   shared warming rates, time ranges, selections, maps and cluster bars
 dashkit/              shared dashboard building blocks, research-question independent
   theme.py            colour-blind-safe colours + shape + dash per category; style() for figures
   layout.py           create_app, page, control, chart_card (accessible <figure>), status line
@@ -69,7 +70,7 @@ dashkit/              shared dashboard building blocks, research-question indepe
 
 ## Working on your requirement
 1. Build your gold table in your `Gold_R*.ipynb`. For each step, write a **Decision** and a **Why**, add `assert` checks, and record the decisions in `GOLD.md`.
-2. Keep the graph IDs stable when editing the five team steps. Run `python -m pytest -q tests` to check the shared selection callbacks.
+2. Keep the graph IDs stable when editing the five team steps. Run `python -m pytest -q tests` to check selection callbacks, calculations and cluster bars.
 3. Use `dashkit` rather than copying styles. **Always pass point ids as `customdata=linking.ids(df["grid_id"])`**: a raw pandas column silently breaks click and brush selection.
 4. Work in your own notebooks to avoid notebook merge conflicts. Coordinate before editing `Dashboard_Team.ipynb`, because everyone touches it.
 
