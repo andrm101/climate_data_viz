@@ -53,11 +53,11 @@ The brief asks for "we did this, then this, then went back". This is that story.
 |---|---|---|---|---|---|
 | R1 | Member 1 | Compare how fast places warmed since 1900, by season; see which places warmed alike | `Gold_R1_Trends` | Team steps 1, 3a + `Dashboard_R1_Trends` | **done** |
 | R2 | Member 2 | See how often extreme warm and cold months occur over time and where; cluster places by extreme profile | `Gold_R2_Extremes` | Team steps 2, 3b + `Dashboard_R2_Extremes` | **done** |
-| R3 | Member 3 | Check whether the trend and extreme clusters follow geography (north–south, west–east) | `Gold_R3_Geography` | `Dashboard_R3_Geography`; the team page's step 4 asks the same question without geography | **done** |
+| R3 | Member 3 | Check whether the trend and extreme clusters follow geography (north–south, west–east) | `Gold_R3_Geography` | `Dashboard_R3_Geography`; team page steps 4 (agreement) and 5 (coast against inland) | **done** |
 
 **Storyline (A):** Europe is warming (R1) → extremes shift too (R2) → do the two cluster maps agree? (R1 + R2) → does geography explain why? (R3, in depth) → find your place.
 
-The team page tells the first three steps in four views, and its card titles are the headlines. The numbers behind them come from the gold tables:
+The team page tells the storyline in five steps, and its card titles are the headlines. The numbers behind them come from the gold tables:
 
 | Step | Headline on the page | Evidence (all of Europe) |
 |---|---|---|
@@ -65,6 +65,7 @@ The team page tells the first three steps in four views, and its card titles are
 | 2 | Warm extreme months became more common, cold ones rarer | warm months 11 % → 25 % of months, cold months 15 % → 6 % (1900–50 against 1981–2013, mean over places) |
 | 3 | Where it warmed fastest / where warm extremes were most common | the two maps; shape = cluster |
 | 4 | Places that warmed alike did not all change alike in extremes | T2 → E1 (41 of 42 places); T3 splits E1/E2 (40/34); T1 splits E2/E3 (51/39) |
+| 5 | Coast and inland changed differently, in warming and in extremes | maritime: 49 of 54 places T1, none E1; continental: 1 of 82 T1, 74 of 82 E1 |
 
 The headlines are fixed claims about Europe as a whole. With a country or a season selected they can weaken (a single country can fall into one cluster). The status of each claim is visible in the view underneath it.
 
@@ -85,7 +86,7 @@ Data/gold/cells.csv + monthly.csv (shared basis, committed)
    ├─ Gold_R2_Extremes.ipynb   → r2_extremes.csv, r2_profiles.csv (Member 2)
    └─ Gold_R3_Geography.ipynb  → r3_geography.csv, r3_normals.csv (Member 3; reads R1 and R2)
    ▼
-Dashboard_Team.ipynb (one linked page: the storyline in four views)
+Dashboard_Team.ipynb (one linked page: the storyline in five steps)
 Dashboard_R1_Trends / Dashboard_R2_Extremes / Dashboard_R3_Geography (one requirement each, in depth)
 ```
 
@@ -112,7 +113,7 @@ All dashboards are built from `dashkit/`:
 
 ### `Dashboard_Team.ipynb`: the one linked page the brief asks for
 
-The page follows the storyline in four steps; each card title is the headline of its step.
+The page follows the storyline in five steps; each card title is the headline of its step.
 
 | Step | Card | Owner | Shows | Interaction |
 |---|---|---|---|---|
@@ -121,10 +122,11 @@ The page follows the storyline in four steps; each card title is the headline of
 | 3a | Where it warmed fastest | R1 | Map: warming rate in the chosen period and season; shape = trend cluster | click = select a place |
 | 3b | Where warm extremes were most common | R2 | Map: share of extreme warm months in the chosen period; shape = extreme cluster | click = select a place |
 | 4 | Places that warmed alike did not all change alike in extremes | R3 · Member 3 (uses R1 + R2) | Each trend cluster split by extreme cluster, with counts | follows the selection and country |
+| 5 | Coast and inland changed differently, in warming and in extremes | R3 · Geography · Member 3 | Both groupings split by continentality band (maritime, transitional, continental), with counts | follows the selection and country |
 
 - **Shared state:** one store holds the **selected places** and another the **period**. Every card reads both: a selected place is ringed on both maps, drawn as a line on the warming timeline, shown alone on the extremes timeline and counted as its own bar in step 4.
 - **Period:** a brush recalculates both maps. With no brush the period is 1900–2013, the one the research question names. Brushes shorter than 10 years are widened, as in the R1 dashboard.
-- **Why four steps:** each answers one question of the storyline, so the page can be read top to bottom by someone who has never seen the data. Everything that needs more than one number to read (seasons, geography, bands, per-country stripes) lives in the detail dashboards, one click away, and the filters travel with the user.
+- **Why five steps:** each answers one question of the storyline, so the page can be read top to bottom by someone who has never seen the data. Everything that needs more than one number to read (seasons, latitude and longitude bands, per-country stripes) lives in the detail dashboards, one click away, and the filters travel with the user.
 
 ### `Dashboard_R1_Trends.ipynb`: R1 in depth (Member 1)
 
@@ -140,10 +142,11 @@ When the user brushes a period, **every warming rate on the page is recalculated
 
 ### `Dashboard_R3_Geography.ipynb`: R3 in depth (Member 3)
 
-Port **8053**; the team dashboard's *Geography* button opens it and its *Team dashboard* button goes back, carrying the filters both ways. It has three views, one per user task:
+Port **8053**; the team dashboard's *Geography* button opens it and its *Team dashboard* button goes back, carrying the filters both ways. It has four views, one per user task:
 - **G1:** the geography plane, continentality against latitude, shape and colour = cluster.
 - **G2:** each place's warming rate, or its rise in warm-extreme months, against the chosen geography measure, with a fit line and Spearman ρ.
 - **G3:** each trend cluster split by extreme cluster: do the two cluster maps agree?
+- **G4:** the share of each geographic band's places in each group (bands of latitude, longitude or continentality, chosen in the card).
 
 **Controls follow one rule: a control in the top bar changes every chart; a control inside a card changes only that card.**
 - **Top bar:** *Group places by*, how they warmed (R1's trend clusters) or how their extremes changed (R2's extreme clusters), plus country and *Team dashboard*. R3 has no groups of its own: its requirement is to test whether R1's and R2's groups follow geography, so this switch chooses which one is tested. G3 always compares both and says so.
@@ -223,8 +226,15 @@ A scatter of winter against summer rate (with a "winter = summer" diagonal) answ
   - **Two maps side by side.** Rejected: the reader has to compare 211 points by eye; the bars count them.
   - **A heatmap of the cross-table.** Rejected: colour intensity is harder to read than bar length, and the colour channel is already used for the clusters.
 
+### G4 · Groups per geographic band (also team step 5, for continentality)
+- **Shows:** one bar per band of latitude, longitude or continentality; segments = the share of the band's places in each group, with counts. Follows *Group places by*.
+- **Why:** the plane (G1) shows the separation, but R3's question is "north–south or west–east?", and the bands answer it with numbers a journalist can quote: 49 of the 54 maritime places are T1; none is E1; all 51 places west of 5° E are T1.
+- **Alternatives:**
+  - **A heatmap of the cross-table.** Rejected: colour intensity is harder to read than bar length.
+  - **Grouped bars.** Rejected: part-to-whole is the question, which 100 % stacked bars show directly.
+
 ### Considered and cut
-- **Map coloured by continentality, cluster mix per band (stacked bars), yearly temperature cycle per cluster.** They are sound but add depth the committee does not need: the plane shows the same separation, and the numbers they gave (for example "all 51 places west of 5° E are T1") stay in `Gold_R3_Geography.ipynb` for the report. `r3_normals.csv` is still built but no longer shown.
+- **Map coloured by continentality, yearly temperature cycle per cluster.** They are sound but add depth the committee does not need: the plane and the team maps show where places lie. `r3_normals.csv` is still built but no longer shown.
 
 ### Rules applied to every R3 view
 - **Same baseline:** continentality uses the same 1951–80 normal as the anomalies.
@@ -306,8 +316,8 @@ All numbers below come from the dashboard. Add a screenshot of each step.
 - **"Why continentality, not longitude?" (R3)** The question is "Atlantic vs. continental": the ocean's influence, not a meridian. The annual temperature range measures that influence directly; it follows longitude (ρ = +0.88) but also separates places at the same longitude, such as Trondheim and Oslo. Longitude is still offered in G3 and G4.
 - **"How do you know the clusters follow geography and it isn't chance?" (R3)** η² ≈ 0.5 for both directions (Kruskal–Wallis p < 10⁻²⁴), and the cross-tables are near-clean: all 51 places west of 5° E are T1. The clustering never saw coordinates, only temperature paths, so the geographic split is independent evidence. The p-values are optimistic because neighbouring cells are correlated, so the argument rests on η² and the tables.
 - **"Inland places warmed fastest, so why did they get the fewest new warm extremes?" (R3)** An extreme month is defined against the place's own 1951–80 spread (R2). Continental temperatures swing widely from year to year, so the same warming crosses that place's 90th percentile less often; by the steady Atlantic, a small warming already makes warm extremes common.
-- **"Why several dashboards?" The team page tells the storyline in four views (the brief's coherent storyline). The R1, R2 and R3 pages are the in-depth tools for one requirement each. All use the same data and `dashkit`.
-- **"Why only four views on the team page?"** Each answers one question of the story, in the order a journalist would ask it. More views (seasons, geography bands, stripes) are one click away, with the filters carried over.
+- **"Why several dashboards?" The team page tells the storyline in five steps (the brief's coherent storyline). The R1, R2 and R3 pages are the in-depth tools for one requirement each. All use the same data and `dashkit`.
+- **"Why only five steps on the team page?"** Each answers one question of the story, in the order a journalist would ask it. More views (seasons, latitude and longitude bands, stripes) are one click away, with the filters carried over.
 - **"Why did you cut views?"** To make the dashboards digestible for the committee: a view stayed only if it answers a user task the story needs. The cut ones (winter against summer, bands, yearly cycle) are listed in Sections 5 and 5b with the reason, and their numbers stay in the gold notebooks.
 
 ## 10. Limits and future work

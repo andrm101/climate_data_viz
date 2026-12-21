@@ -30,10 +30,10 @@ The gold tables are committed. Open a dashboard notebook and **Run All**; the la
 
 | Notebook | What | URL |
 |---|---|---|
-| `Dashboard_Team.ipynb` | The one linked team page: the storyline in four views (warming, extremes, twin maps, agreement) | http://127.0.0.1:8050 |
+| `Dashboard_Team.ipynb` | The one linked team page: the storyline in five steps (warming, extremes, twin maps, agreement, coast against inland) | http://127.0.0.1:8050 |
 | `Dashboard_R1_Trends.ipynb` | R1 in depth (Member 1): 4 views, time brush recalculates every rate | http://127.0.0.1:8051 |
 | `Dashboard_R2_Extremes.ipynb` | R2 in depth (Member 2): 3 views on extreme warm and cold months | http://127.0.0.1:8052 |
-| `Dashboard_R3_Geography.ipynb` | R3 in depth (Member 3): 3 views on whether the trend and extreme clusters follow geography | http://127.0.0.1:8053 |
+| `Dashboard_R3_Geography.ipynb` | R3 in depth (Member 3): 4 views on whether the trend and extreme clusters follow geography | http://127.0.0.1:8053 |
 
 Restart the kernel to stop an app.
 
